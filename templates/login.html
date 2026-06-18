@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | AI Healthcare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="login-wrapper">
+
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-icon">🩺</div>
+            <h2>AI Healthcare Assistant</h2>
+            <p>Your personal health support system</p>
+        </div>
+
+        <form method="POST" class="login-form">
+            <div class="input-group">
+                <input type="text" name="name" required>
+                <label>Enter your name</label>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Continue →
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <small>⚠️ This system does not replace a medical professional.</small>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
+
+

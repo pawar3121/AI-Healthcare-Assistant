@@ -1,0 +1,294 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* BODY BACKGROUND */
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #e3f7f7, #65c1f3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* MAIN LAYOUT */
+.layout {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* LOGO LEFT */
+.logo-box img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: rgba(255,255,255,0.6);
+  padding: 10px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+}
+
+/* CHAT CARD (GLASS EFFECT) */
+.chat-card {
+  width: 300px;
+  height: 420px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: cardFadeIn 0.5s ease forwards;
+}
+
+/* HEADER */
+.chat-header {
+  padding: 14px;
+  background: rgba(255,255,255,0.25);
+}
+
+.chat-header h4 {
+  font-size: 14px;
+  color: #020c0e;
+}
+
+.online {
+  font-size: 11px;
+  color: #40da80;
+}
+
+/* BODY */
+.chat-body {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+/* MESSAGES */
+.message {
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  max-width: 80%;
+  margin-bottom: 12px;
+  animation: messageIn 0.4s ease;
+}
+
+.bot {
+  background: rgba(255,255,255,0.85);
+  color: #003a40;
+}
+
+.user {
+  background: #2f80ff;
+  color: white;
+  margin-left: auto;
+}
+
+/* ANIMATION FOR MESSAGES */
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TYPING DOTS ANIMATION */
+.typing {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.typing span {
+  width: 6px;
+  height: 6px;
+  background: #9adada;
+  border-radius: 50%;
+  animation: blink 1.4s infinite both;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0% { opacity: .2; }
+  20% { opacity: 1; }
+  100% { opacity: .2; }
+}
+
+/* INPUT */
+.chat-input {
+  padding: 10px;
+  display: flex;
+  gap: 8px;
+  background: rgba(255,255,255,0.25);
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 16px;
+  border: none;
+  outline: none;
+  font-size: 12px;
+}
+
+.chat-input button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #2f80ff;
+  color: white;
+  cursor: pointer;
+}
+
+/* CHAT CARD FADE-IN */
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.message {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ================= LOGIN PAGE ================= */
+
+.login-wrapper {
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(135deg, #cbe9ff, #e3f2fd, #bbdefb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    width: 380px;
+    padding: 30px;
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(14px);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg,#6ec6ff,#2196f3);
+    color: rgb(13, 121, 221);
+    border-radius: 50%;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.login-header h2 {
+    color: #1a237e;
+    margin-bottom: 5px;
+}
+
+.login-header p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* Floating label input */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255,255,255,0.6);
+    font-size: 14px;
+}
+
+.input-group label {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    color: #666;
+    font-size: 13px;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: 0.3s;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label {
+    top: -6px;
+    font-size: 11px;
+    color: #2196f3;
+}
+
+/* Button */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#6ec6ff,#2196f3);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.login-btn:hover {
+    transform: scale(1.05);
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 11px;
+    color: #555;
+}

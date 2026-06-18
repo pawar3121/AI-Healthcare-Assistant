@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Healthcare Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- LOGO LEFT -->
+  <div class="logo-box">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="AI Healthcare Logo">
+  </div>
+
+  <!-- CHAT CARD RIGHT -->
+  <div class="chat-card">
+
+    <!-- HEADER -->
+    <div class="chat-header">
+      <h4>AI Healthcare Assistant</h4>
+      <span class="online">● Online</span>
+    </div>
+
+    <!-- CHAT BODY -->
+    <div class="chat-body">
+      <div class="message bot">
+        👋 Hello! How can I assist you with your health today?
+      </div>
+    </div>
+
+    <!-- INPUT -->
+    <div class="chat-input">
+      <input type="text" placeholder="Type your health query..." />
+      <button>➤</button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- JS for interactive responses -->
+<script>
+const input = document.querySelector('.chat-input input');
+const button = document.querySelector('.chat-input button');
+const chatBody = document.querySelector('.chat-body');
+
+function appendMessage(text, sender='bot') {
+  const msg = document.createElement('div');
+  msg.classList.add('message', sender);
+  msg.textContent = text;
+  chatBody.appendChild(msg);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function showTyping(callback) {
+  const typing = document.createElement('div');
+  typing.classList.add('typing');
+  typing.innerHTML = '<span></span><span></span><span></span>';
+  chatBody.appendChild(typing);
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  setTimeout(() => {
+    typing.remove();
+    callback();
+  }, 800);
+}
+
+button.addEventListener('click', () => {
+  const userText = input.value.trim();
+  if (!userText) return;
+
+  appendMessage(userText, 'user');
+  input.value = '';
+
+  // Bot response with typing animation
+    const lower = userText.toLowerCase().replace(/\s+/g, "");
+    let reply = "I am not sure. Please describe your symptoms clearly.";
+
+    if (lower.includes("fever")) {
+      reply =
+        "🤒 For fever, take rest, drink fluids, and consult a doctor if it lasts more than 2 days.";
+    }
+    else if (lower.includes("headache") || lower.includes("headche")) {
+      reply =
+        "🤕 For headache, rest in a quiet room, stay hydrated, and avoid screens.";
+    }
+    else if (lower.includes("cold") || lower.includes("cough")) {
+      reply =
+        "🤧 For cold or cough, drink warm fluids, use steam inhalation, and rest well.";
+    }
+    else if (lower.includes("stomach") || lower.includes("pain")) {
+      reply =
+        "🤢 For stomach pain, avoid spicy food and drink plenty of water. Consult a doctor if pain persists.";
+    }
+     else if (
+  lower.includes("appointment") ||
+  lower.includes("book") ||
+  lower.includes("doctor") ||
+  lower.includes("schedule")
+) {
+  reply = "📅 Sure! Please tell me your **preferred date and time** for the appointment.";
+
+  // Save state for next user message
+  localStorage.setItem("appointment_step", "date");
+
+} else if (localStorage.getItem("appointment_step") === "date") {
+  reply = `✅ Your appointment has been **successfully booked** on **${userText}**.
+  
+🩺 A doctor will contact you soon. Stay healthy!`;
+
+  localStorage.removeItem("appointment_step");
+
+} else {
+  reply = "❓ I'm not sure. Please describe your symptoms clearly or type **appointment** to book a doctor.";
+}
+
+    setTimeout(() => {
+      appendMessage(reply, "bot");
+    }, 600);
+  });
+</script>
+
+</body>
+</html>
